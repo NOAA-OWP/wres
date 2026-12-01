@@ -289,7 +289,7 @@ project(':wres-system') {
         // to use native postgres copy, need this on compile, otherwise runtime
         // Bumping this past this version causes massive slowdowns, see this ticket for more information
         // https://github.com/NOAA-OWP/wres/issues/454
-        runtimeOnly('org.postgresql:postgresql:42.7.15') {
+        runtimeOnly('org.postgresql:postgresql:42.7.13') {
 
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
@@ -374,7 +374,7 @@ project(':wres-datamodel') {
         api 'javax.measure:unit-api:2.2'
         runtimeOnly 'si.uom:si-units:2.2.3'
         implementation 'tech.units:indriya:2.2.4'
-        implementation 'systems.uom:systems-ucum:2.2'
+        implementation 'systems.uom:systems-ucum:2.2.1'
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
         implementation 'si.uom:si-quantity:2.2.3'
         implementation 'systems.uom:systems-quantity:2.2'
@@ -440,7 +440,7 @@ project(':wres-io') {
 
         // To use native postgres copy, need this on compile, otherwise runtime
         // In case of migration slowdowns, see: https://github.com/NOAA-OWP/wres/issues/454
-        implementation('org.postgresql:postgresql:42.7.15') {
+        implementation('org.postgresql:postgresql:42.7.13') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
