@@ -274,7 +274,7 @@ subprojects {
 
         // Import the Netty BOM so its recommended versions apply
         // to every io.netty:* module resolved in this subproject's graph.
-        implementation platform('io.netty:netty-bom:4.2.18.Final')
+        implementation platform('io.netty:netty-bom:4.2.21.Final')
     }
 }
 
@@ -289,7 +289,7 @@ project(':wres-system') {
         // to use native postgres copy, need this on compile, otherwise runtime
         // Bumping this past this version causes massive slowdowns, see this ticket for more information
         // https://github.com/NOAA-OWP/wres/issues/454
-        runtimeOnly('org.postgresql:postgresql:42.7.13') {
+        runtimeOnly('org.postgresql:postgresql:42.7.15') {
 
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
@@ -317,7 +317,7 @@ project(':wres-system') {
 
         implementation 'org.slf4j:slf4j-api:2.0.19'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -359,13 +359,13 @@ project(':wres-datamodel') {
 
         implementation 'org.slf4j:slf4j-api:2.0.19'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
 
         api group: 'org.apache.commons', name: 'commons-math3', version: '3.6.1'
-        implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+        implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -374,10 +374,10 @@ project(':wres-datamodel') {
         api 'javax.measure:unit-api:2.2'
         runtimeOnly 'si.uom:si-units:2.2.3'
         implementation 'tech.units:indriya:2.2.4'
-        implementation 'systems.uom:systems-ucum:2.2'
+        implementation 'systems.uom:systems-ucum:2.2.1'
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
         implementation 'si.uom:si-quantity:2.2.3'
-        implementation 'systems.uom:systems-quantity:2.2'
+        implementation 'systems.uom:systems-quantity:2.2.1'
 
         // For geometries
         api group: 'org.locationtech.jts', name: 'jts-core', version: '1.20.0'
@@ -440,7 +440,7 @@ project(':wres-io') {
 
         // To use native postgres copy, need this on compile, otherwise runtime
         // In case of migration slowdowns, see: https://github.com/NOAA-OWP/wres/issues/454
-        implementation('org.postgresql:postgresql:42.7.13') {
+        implementation('org.postgresql:postgresql:42.7.15') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -452,7 +452,7 @@ project(':wres-io') {
         implementation 'com.zaxxer:HikariCP:7.1.0'
 
         // To cache
-        implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+        implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -671,14 +671,8 @@ project(':wres-reading') {
         // CDM-S3 dependency for reading NetCDF from S3/GCS
         runtimeOnly 'edu.ucar:cdm-s3:5.10.0'
 
-        constraints {
-            runtimeOnly('org.apache.httpcomponents.client5:httpclient5:5.6.4') {
-                because 'CDM-S3 uses an AWS SDK HTTP client that brings in vulnerable HttpComponents versions'
-            }
-        }
-
         // Better-than-Java's HTTP client
-        implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+        implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
         implementation 'org.apache.httpcomponents:httpclient:4.5.14'
 
@@ -717,7 +711,7 @@ project(':wres-reading') {
         compileOnly 'net.jcip:jcip-annotations:1.0'
 
         // For caches
-        implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+        implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -768,7 +762,7 @@ project(':wres-eventdetection') {
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
         implementation 'org.apache.commons:commons-lang3:3.20.0'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -802,7 +796,7 @@ project(':wres-metrics') {
 
         compileOnly 'net.jcip:jcip-annotations:1.0'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -960,7 +954,7 @@ project(':wres-statistics') {
 
         implementation 'org.slf4j:slf4j-api:2.0.19'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1060,7 +1054,7 @@ project(':wres-vis') {
         // SVG graphics from JFreeChart instances
         implementation group: 'org.jfree', name: 'org.jfree.svg', version: '4.1'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1099,7 +1093,7 @@ project(':wres-config') {
         api project(':wres-statistics')
         implementation 'org.slf4j:slf4j-api:2.0.19'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1136,7 +1130,7 @@ project(':wres-config') {
         implementation group: 'com.opencsv', name: 'opencsv', version: '5.12.0'
 
         // YAML/JSON schema validation
-        api 'com.networknt:json-schema-validator:3.0.7'
+        api 'com.networknt:json-schema-validator:3.0.9'
 
         // To auto-generate builders for Java records through annotation processing
         annotationProcessor 'io.soabase.record-builder:record-builder-processor:53'
@@ -1247,12 +1241,12 @@ project(':wres-worker') {
         implementation project(':wres-http')
         implementation project(':wres-messages')
         implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
-        implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+        implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
         implementation 'org.slf4j:slf4j-api:2.0.19'
         implementation 'com.rabbitmq:amqp-client:5.35.0'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1409,20 +1403,20 @@ project(':wres-tasker') {
         implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
         // Server library to run a web server:
-        implementation 'org.eclipse.jetty:jetty-server:12.1.13'
+        implementation 'org.eclipse.jetty:jetty-server:12.1.15'
 
         // Servlet library is now tied to ee10.
-        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13'
-        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlets:12.1.13'
+        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.15'
+        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlets:12.1.15'
 
         // Support HTTP/2
-        implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.13'
+        implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.15'
 
         // Support ALPN
-        runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.13'
+        runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.15'
 
         // Servlet container library to run a web application with:
-        runtimeOnly 'org.eclipse.jetty.ee10:jetty-ee10-webapp:12.1.13'
+        runtimeOnly 'org.eclipse.jetty.ee10:jetty-ee10-webapp:12.1.15'
 
         // Needed at compile-time to reference ServletContainer.class and
         // DefaultServlet.class
@@ -1430,13 +1424,13 @@ project(':wres-tasker') {
             exclude group: 'org.eclipse.jetty', module: 'jetty-http'
         }
         // Add later version excluded above
-        implementation 'org.eclipse.jetty:jetty-http:12.1.13'
+        implementation 'org.eclipse.jetty:jetty-http:12.1.15'
 
         // To handle multipart post
         implementation 'org.glassfish.jersey.media:jersey-media-multipart:3.1.12'
 
         // To temporarily cache/store-in-RAM job metadata when redis unavailable
-        implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+        implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -1448,13 +1442,13 @@ project(':wres-tasker') {
         implementation 'org.redisson:redisson:4.7.0'
 
         // Better-than-Java's HTTP client. Used to talk to manager.
-        implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+        implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
         api 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
 
-        implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.13'
-        implementation 'org.eclipse.jetty:jetty-http:12.1.13'
-        implementation 'org.eclipse.jetty:jetty-util:12.1.13'
+        implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.15'
+        implementation 'org.eclipse.jetty:jetty-http:12.1.15'
+        implementation 'org.eclipse.jetty:jetty-util:12.1.15'
         implementation 'org.glassfish.jersey.core:jersey-common:3.1.12'
 
         // JSON deserialization uses jackson directly. Specify recent version.
@@ -1469,7 +1463,7 @@ project(':wres-tasker') {
         // To send/receive messages
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1618,7 +1612,7 @@ project(':wres-eventsbroker') {
         // JCIP annotations
         compileOnly group: 'net.jcip', name: 'jcip-annotations', version: '1.0'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1651,7 +1645,7 @@ project(':wres-events') {
         api group: 'net.jcip', name: 'jcip-annotations', version: '1.0'
 
         // Cache
-        implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+        implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -1665,7 +1659,7 @@ project(':wres-events') {
         // For various utilities
         implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.20.0'
 
-        runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+        runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
@@ -1696,7 +1690,7 @@ project(':wres-http') {
         implementation 'org.slf4j:slf4j-api:2.0.19'
 
         // Better-than-Java's HTTP client
-        api 'com.squareup.okhttp3:okhttp:5.5.0'
+        api 'com.squareup.okhttp3:okhttp:5.5.1'
 
         implementation 'org.apache.commons:commons-lang3:3.20.0'
 
@@ -1936,9 +1930,9 @@ dependencies {
     implementation 'jakarta.inject:jakarta.inject-api:2.0.1'
     implementation 'javax.measure:unit-api:2.2'
     implementation 'org.apache.commons:commons-lang3:3.20.0'
-    implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.13'
-    implementation 'org.eclipse.jetty:jetty-http:12.1.13'
-    implementation 'org.eclipse.jetty:jetty-util:12.1.13'
+    implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.15'
+    implementation 'org.eclipse.jetty:jetty-http:12.1.15'
+    implementation 'org.eclipse.jetty:jetty-util:12.1.15'
     implementation project(':wres-statistics')
 
     implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
@@ -1947,7 +1941,7 @@ dependencies {
     implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
     //Jetty servlet stuff now tied to ee10, with the move to Jetty 12.
-    implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.13'
+    implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.15'
 
     // Servlet container library to run a web application with:
     runtimeOnly 'org.eclipse.jetty:jetty-webapp:11.0.25'
@@ -1958,12 +1952,12 @@ dependencies {
         exclude group: 'org.eclipse.jetty', module: 'jetty-http'
     }
     // Add later version excluded above
-    implementation 'org.eclipse.jetty:jetty-http:12.1.13'
+    implementation 'org.eclipse.jetty:jetty-http:12.1.15'
 
     // Jetty server
-    implementation 'org.eclipse.jetty:jetty-server:12.1.13'
+    implementation 'org.eclipse.jetty:jetty-server:12.1.15'
 
-    implementation('com.github.ben-manes.caffeine:caffeine:3.3.0') {
+    implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
         // Not used at runtime, bloat
         exclude group: 'org.checkerframework', module: 'checker-qual'
     }
@@ -1978,7 +1972,7 @@ dependencies {
             strictly '[2.21.0, )'
         }
     }
-    implementation platform('io.netty:netty-bom:4.2.18.Final')
+    implementation platform('io.netty:netty-bom:4.2.21.Final')
 
     implementation('edu.ucar:cdm-core:5.10.0') {
         // Because we use slf4j, not jcl:
@@ -2002,12 +1996,12 @@ dependencies {
     runtimeOnly 'org.glassfish.jersey.inject:jersey-hk2:3.1.12'
 
     // Support HTTP/2
-    implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.13'
+    implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.15'
 
     // Support ALPN
-    runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.13'
+    runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.15'
 
-    runtimeOnly('ch.qos.logback:logback-classic:1.6.3') {
+    runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
         // Not used at runtime, bloat
         exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
     }
