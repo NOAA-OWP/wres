@@ -1130,7 +1130,7 @@ project(':wres-config') {
         implementation group: 'com.opencsv', name: 'opencsv', version: '5.12.0'
 
         // YAML/JSON schema validation
-        api 'com.networknt:json-schema-validator:3.0.7'
+        api 'com.networknt:json-schema-validator:3.0.9'
 
         // To auto-generate builders for Java records through annotation processing
         annotationProcessor 'io.soabase.record-builder:record-builder-processor:53'
