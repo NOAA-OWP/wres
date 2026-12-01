@@ -289,7 +289,7 @@ project(':wres-system') {
         // to use native postgres copy, need this on compile, otherwise runtime
         // Bumping this past this version causes massive slowdowns, see this ticket for more information
         // https://github.com/NOAA-OWP/wres/issues/454
-        runtimeOnly('org.postgresql:postgresql:42.7.13') {
+        runtimeOnly('org.postgresql:postgresql:42.7.15') {
 
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
@@ -440,7 +440,7 @@ project(':wres-io') {
 
         // To use native postgres copy, need this on compile, otherwise runtime
         // In case of migration slowdowns, see: https://github.com/NOAA-OWP/wres/issues/454
-        implementation('org.postgresql:postgresql:42.7.13') {
+        implementation('org.postgresql:postgresql:42.7.15') {
             // Not used at runtime, bloat
             exclude group: 'org.checkerframework', module: 'checker-qual'
         }
@@ -1130,7 +1130,7 @@ project(':wres-config') {
         implementation group: 'com.opencsv', name: 'opencsv', version: '5.12.0'
 
         // YAML/JSON schema validation
-        api 'com.networknt:json-schema-validator:3.0.9'
+        api 'com.networknt:json-schema-validator:3.0.7'
 
         // To auto-generate builders for Java records through annotation processing
         annotationProcessor 'io.soabase.record-builder:record-builder-processor:53'
