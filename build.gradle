@@ -671,6 +671,12 @@ project(':wres-reading') {
         // CDM-S3 dependency for reading NetCDF from S3/GCS
         runtimeOnly 'edu.ucar:cdm-s3:5.10.0'
 
+        constraints {
+            runtimeOnly('org.apache.httpcomponents.client5:httpclient5:5.6.4') {
+                because 'CDM-S3 uses an AWS SDK HTTP client that brings in vulnerable HttpComponents versions'
+            }
+        }
+
         // Better-than-Java's HTTP client
         implementation 'com.squareup.okhttp3:okhttp:5.5.0'
 
