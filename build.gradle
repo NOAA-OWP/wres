@@ -274,7 +274,7 @@ subprojects {
 
         // Import the Netty BOM so its recommended versions apply
         // to every io.netty:* module resolved in this subproject's graph.
-        implementation platform('io.netty:netty-bom:4.2.18.Final')
+        implementation platform('io.netty:netty-bom:4.2.21.Final')
     }
 }
 
@@ -377,7 +377,7 @@ project(':wres-datamodel') {
         implementation 'systems.uom:systems-ucum:2.2'
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
         implementation 'si.uom:si-quantity:2.2.3'
-        implementation 'systems.uom:systems-quantity:2.2.1'
+        implementation 'systems.uom:systems-quantity:2.2'
 
         // For geometries
         api group: 'org.locationtech.jts', name: 'jts-core', version: '1.20.0'
@@ -1972,7 +1972,7 @@ dependencies {
             strictly '[2.21.0, )'
         }
     }
-    implementation platform('io.netty:netty-bom:4.2.18.Final')
+    implementation platform('io.netty:netty-bom:4.2.21.Final')
 
     implementation('edu.ucar:cdm-core:5.10.0') {
         // Because we use slf4j, not jcl:
