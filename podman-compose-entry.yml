@@ -66,7 +66,7 @@ services:
     tasker:
         ports:
          - "8443:8443"
-        image: "${DOCKER_REGISTRY}/wres/wres-tasker:20260916-cd9cf6d52"
+        image: "${DOCKER_REGISTRY}/wres/wres-tasker:20261127-0a7fae2fc"
         init: true
         restart: always
         depends_on:
@@ -136,7 +136,7 @@ services:
         healthcheck:
             start_period: 5m
     worker:
-        image: "${DOCKER_REGISTRY}/wres/wres-worker:20260916-cd9cf6d52"
+        image: "${DOCKER_REGISTRY}/wres/wres-worker:20261127-0a7fae2fc"
         init: true
         restart: always
         depends_on:
@@ -218,7 +218,7 @@ services:
         depends_on:
             eventsbroker:
                 condition: service_started
-        image: "${DOCKER_REGISTRY}/wres/wres-graphics:20260916-cd9cf6d52"
+        image: "${DOCKER_REGISTRY}/wres/wres-graphics:20261125-fe9b14806"
         init: true
         restart: always
         volumes:
@@ -245,7 +245,7 @@ services:
         depends_on:
             eventsbroker:
                 condition: service_started
-        image: "${DOCKER_REGISTRY}/wres/wres-writing:20260916-cd9cf6d52"
+        image: "${DOCKER_REGISTRY}/wres/wres-writing:20261125-fe9b14806"
         init: true
         restart: always
         volumes:
