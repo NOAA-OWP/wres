@@ -1949,9 +1949,6 @@ dependencies {
     //Jetty servlet stuff now tied to ee10, with the move to Jetty 12.
     implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.15'
 
-    // Servlet container library to run a web application with:
-    runtimeOnly 'org.eclipse.jetty:jetty-webapp:11.0.25'
-
     // Needed at compile-time to reference ServletContainer.class and
     // DefaultServlet.class
     implementation('org.glassfish.jersey.containers:jersey-container-servlet-core:3.1.12') {
