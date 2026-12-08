@@ -46,7 +46,7 @@ buildscript {
             }
             classpath('org.bouncycastle:bcprov-jdk18on') {
                 version {
-                    strictly("1.86")
+                    strictly("1.87")
                 }
                 because('Security vulnerabilities in 1.83 and earlier.')
             }
@@ -57,7 +57,7 @@ buildscript {
 /* Gradle plugins available in the official gradle plugins repository */
 plugins {
     // Static analysis tool sonarqube client
-    id 'org.sonarqube' version '7.5.0.8588'
+    id 'org.sonarqube' version '7.6.0.18749'
 
     //id 'com.github.jacobono.jaxb' version '1.3.5'
     // Above is unmaintained, less gradle-y, below fork has several improvements
@@ -95,7 +95,7 @@ plugins {
     id 'com.github.ben-manes.versions' version '0.54.0'
 
     // Run python scripts
-    id 'com.pswidersk.python-plugin' version '3.2.28'
+    id 'com.pswidersk.python-plugin' version '3.2.38'
 
     // Markdown to html
     id 'org.kordamp.gradle.markdown' version '2.2.0'
@@ -282,9 +282,9 @@ project(':wres-system') {
     apply plugin: 'com.github.seanrl.jaxb'
 
     dependencies {
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
 
         // to use native postgres copy, need this on compile, otherwise runtime
         // Bumping this past this version causes massive slowdowns, see this ticket for more information
@@ -315,7 +315,7 @@ project(':wres-system') {
         // Fast-Infoset encoded XML
         implementation group: 'com.sun.xml.fastinfoset', name: 'FastInfoset', version: '2.1.1'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -337,7 +337,7 @@ project(':wres-system') {
         testImplementation('org.wiremock:wiremock-junit5:4.0.0-beta.39')
 
         testImplementation 'org.apache.httpcomponents.client5:httpclient5:5.6.4'
-        testImplementation 'org.apache.httpcomponents.core5:httpcore5:5.4.3'
+        testImplementation 'org.apache.httpcomponents.core5:httpcore5:5.5'
     }
 
     // Make this a Java Platform Module System (Java 9 jigsaw) module
@@ -355,9 +355,9 @@ project(':wres-datamodel') {
         api project(':wres-config')
         api project(':wres-statistics')
 
-        api 'org.apache.commons:commons-lang3:3.20.0'
+        api 'org.apache.commons:commons-lang3:3.22.0'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -386,7 +386,7 @@ project(':wres-datamodel') {
         compileOnly group: 'net.jcip', name: 'jcip-annotations', version: '1.0'
 
         // Mocking help
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // JUnit 5 API and runtime
         testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.3'
@@ -436,7 +436,7 @@ project(':wres-io') {
             exclude group: 'com.google.guava', module: 'guava'
         }
         // Include later dependency versions for the excluded dependencies above
-        implementation 'com.google.guava:guava:33.7.1-jre'
+        implementation 'com.google.guava:guava:33.8.0-jre'
 
         // To use native postgres copy, need this on compile, otherwise runtime
         // In case of migration slowdowns, see: https://github.com/NOAA-OWP/wres/issues/454
@@ -464,7 +464,7 @@ project(':wres-io') {
         // https://github.com/NOAA-OWP/wres/issues/454
         implementation 'org.liquibase:liquibase-core:4.33.0'
 
-        implementation 'commons-codec:commons-codec:1.22.1'
+        implementation 'commons-codec:commons-codec:1.23.0'
 
         // Use instead of the bridge between JUL and SLF4J. #60801-283
         runtimeOnly 'com.mattbertolini:liquibase-slf4j:5.1.0'
@@ -490,10 +490,10 @@ project(':wres-io') {
         // to test writing of files without actually writing files on the host machine
         testRuntimeOnly group: 'com.google.jimfs', name: 'jimfs', version: '1.3.2'
 
-        api 'org.apache.commons:commons-lang3:3.20.0'
-        api 'org.slf4j:slf4j-api:2.0.19'
+        api 'org.apache.commons:commons-lang3:3.22.0'
+        api 'org.slf4j:slf4j-api:2.0.20'
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
     }
 
     test {
@@ -603,7 +603,7 @@ project(':wres-writing') {
             exclude group: 'com.google.guava', module: 'guava'
         }
         // Include later dependency versions for the excluded dependencies above
-        implementation 'com.google.guava:guava:33.7.1-jre'
+        implementation 'com.google.guava:guava:33.8.0-jre'
 
         // To accurately detect mime types of files.
         runtimeOnly 'org.apache.tika:tika-core:3.3.2'
@@ -612,15 +612,15 @@ project(':wres-writing') {
         implementation group: 'org.locationtech.jts', name: 'jts-core', version: '1.20.0'
 
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
-        implementation 'org.slf4j:slf4j-api:2.0.19'
-        testRuntimeOnly 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        testRuntimeOnly 'org.apache.commons:commons-lang3:3.22.0'
         testImplementation 'org.apache.tika:tika-core:3.3.2'
-        testImplementation 'org.mockito:mockito-core:5.24.0'
-        testRuntimeOnly 'org.slf4j:slf4j-api:2.0.19'
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
-        implementation 'org.slf4j:slf4j-api:2.0.19'
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
+        testRuntimeOnly 'org.slf4j:slf4j-api:2.0.20'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         compileOnly 'net.jcip:jcip-annotations:1.0'
 
@@ -664,7 +664,7 @@ project(':wres-reading') {
             exclude group: 'com.google.guava', module: 'guava'
         }
         // Include later dependency versions for the excluded dependencies above
-        implementation 'com.google.guava:guava:33.7.1-jre'
+        implementation 'com.google.guava:guava:33.8.0-jre'
 
         implementation 'org.apache.commons:commons-compress:1.28.0'
 
@@ -704,12 +704,12 @@ project(':wres-reading') {
         implementation("tools.jackson.dataformat:jackson-dataformat-yaml:3.2.3")
 
         api 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
-        api 'org.apache.commons:commons-lang3:3.20.0'
+        api 'org.apache.commons:commons-lang3:3.22.0'
         implementation 'com.opencsv:opencsv:5.12.0'
         implementation 'org.eclipse.collections:eclipse-collections-api:13.0.0'
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // Use instead of the bridge between JUL and SLF4J. #60801-283
         runtimeOnly 'com.mattbertolini:liquibase-slf4j:5.1.0'
@@ -727,7 +727,7 @@ project(':wres-reading') {
         annotationProcessor 'org.projectlombok:lombok:1.18.48'
 
         testImplementation 'jakarta.xml.bind:jakarta.xml.bind-api:3.0.1'
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // For mocking web service interaction
         testImplementation('org.wiremock:wiremock:4.0.0-beta.39')
@@ -762,11 +762,11 @@ project(':wres-eventdetection') {
         api project(':wres-config')
         api project(':wres-datamodel')
         implementation project(':wres-statistics')
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
         implementation group: 'org.apache.commons', name: 'commons-math3', version: '3.6.1'
 
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -791,12 +791,12 @@ project(':wres-metrics') {
         api project(':wres-statistics')
 
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
         implementation 'org.eclipse.collections:eclipse-collections-api:13.0.0'
-        testRuntimeOnly 'org.apache.commons:commons-lang3:3.20.0'
+        testRuntimeOnly 'org.apache.commons:commons-lang3:3.22.0'
 
         implementation group: 'org.apache.commons', name: 'commons-math3', version: '3.6.1'
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         implementation group: 'org.eclipse.collections', name: 'eclipse-collections', version: '13.0.0'
 
@@ -807,7 +807,7 @@ project(':wres-metrics') {
             exclude group: 'edu.washington.cs.types.checker', module: 'checker-framework'
         }
 
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // JUnit 5 API and runtime
         testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.3'
@@ -958,7 +958,7 @@ project(':wres-statistics') {
     dependencies {
         api 'com.google.protobuf:protobuf-java:3.25.9'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -1051,9 +1051,9 @@ project(':wres-vis') {
         implementation project(':wres-eventsbroker')
         implementation project(':wres-events')
 
-        implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.20.0'
+        implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.22.0'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         implementation group: 'org.jfree', name: 'jfreechart', version: '1.5.6'
 
@@ -1097,7 +1097,7 @@ project(':wres-config') {
 
     dependencies {
         api project(':wres-statistics')
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -1130,7 +1130,7 @@ project(':wres-config') {
         // Protobuf utilities
         implementation 'com.google.protobuf:protobuf-java-util:3.25.9'
 
-        api 'org.apache.commons:commons-lang3:3.20.0'
+        api 'org.apache.commons:commons-lang3:3.22.0'
 
         // For reading CSV thresholds
         implementation group: 'com.opencsv', name: 'opencsv', version: '5.12.0'
@@ -1148,7 +1148,7 @@ project(':wres-config') {
         api 'org.yaml:snakeyaml:2.7'
 
         // Mocking help
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.3'
         testImplementation 'org.junit.jupiter:junit-jupiter-params:6.1.3'
@@ -1203,7 +1203,7 @@ project(':wres-messages') {
     dependencies {
         api 'com.google.protobuf:protobuf-java:3.25.9'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         testImplementation 'junit:junit:4.13.2'
     }
@@ -1249,8 +1249,8 @@ project(':wres-worker') {
         implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
         implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
-        implementation 'org.slf4j:slf4j-api:2.0.19'
-        implementation 'com.rabbitmq:amqp-client:5.35.0'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        implementation 'com.rabbitmq:amqp-client:5.38.0'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -1258,7 +1258,7 @@ project(':wres-worker') {
         }
 
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // For mocking web service interaction
         testImplementation('org.wiremock:wiremock:4.0.0-beta.39')
@@ -1398,31 +1398,31 @@ project(':wres-tasker') {
         implementation project(':wres-messages')
         implementation project(':wres-statistics')
         implementation project(':wres-http')
-        implementation 'org.slf4j:slf4j-api:2.0.19'
-        implementation 'com.rabbitmq:amqp-client:5.35.0'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        implementation 'com.rabbitmq:amqp-client:5.38.0'
         implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
 
         // Easy byte[] to hex conversion
-        implementation 'commons-codec:commons-codec:1.22.1'
+        implementation 'commons-codec:commons-codec:1.23.0'
 
         //Jakarta servlet
         implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
         // Server library to run a web server:
-        implementation 'org.eclipse.jetty:jetty-server:12.1.15'
+        implementation 'org.eclipse.jetty:jetty-server:12.1.16'
 
         // Servlet library is now tied to ee10.
-        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.15'
-        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlets:12.1.15'
+        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.16'
+        implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlets:12.1.16'
 
         // Support HTTP/2
-        implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.15'
+        implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.16'
 
         // Support ALPN
-        runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.15'
+        runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.16'
 
         // Servlet container library to run a web application with:
-        runtimeOnly 'org.eclipse.jetty.ee10:jetty-ee10-webapp:12.1.15'
+        runtimeOnly 'org.eclipse.jetty.ee10:jetty-ee10-webapp:12.1.16'
 
         // Needed at compile-time to reference ServletContainer.class and
         // DefaultServlet.class
@@ -1430,7 +1430,7 @@ project(':wres-tasker') {
             exclude group: 'org.eclipse.jetty', module: 'jetty-http'
         }
         // Add later version excluded above
-        implementation 'org.eclipse.jetty:jetty-http:12.1.15'
+        implementation 'org.eclipse.jetty:jetty-http:12.1.16'
 
         // To handle multipart post
         implementation 'org.glassfish.jersey.media:jersey-media-multipart:3.1.12'
@@ -1445,16 +1445,16 @@ project(':wres-tasker') {
         implementation 'org.apache.tika:tika-core:3.3.2'
 
         // To persist job metadata while keeping it relatively fast
-        implementation 'org.redisson:redisson:4.7.0'
+        implementation 'org.redisson:redisson:4.8.0'
 
         // Better-than-Java's HTTP client. Used to talk to manager.
         implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
         api 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
 
-        implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.15'
-        implementation 'org.eclipse.jetty:jetty-http:12.1.15'
-        implementation 'org.eclipse.jetty:jetty-util:12.1.15'
+        implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.16'
+        implementation 'org.eclipse.jetty:jetty-http:12.1.16'
+        implementation 'org.eclipse.jetty:jetty-util:12.1.16'
         implementation 'org.glassfish.jersey.core:jersey-common:3.1.12'
 
         // JSON deserialization uses jackson directly. Specify recent version.
@@ -1464,7 +1464,7 @@ project(':wres-tasker') {
         api 'tools.jackson.core:jackson-core:3.2.3'
 
         // For ToStringBuilder
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
 
         // To send/receive messages
         implementation 'com.google.protobuf:protobuf-java:3.25.9'
@@ -1487,8 +1487,8 @@ project(':wres-tasker') {
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
         // To generate fake certificates and keys for testing
-        testImplementation 'org.bouncycastle:bcpkix-jdk18on:1.86'
-        testImplementation 'org.bouncycastle:bcprov-jdk18on:1.86'
+        testImplementation 'org.bouncycastle:bcpkix-jdk18on:1.87'
+        testImplementation 'org.bouncycastle:bcprov-jdk18on:1.87'
 
         // To test against an embedded AMQP broker
         testImplementation('org.apache.qpid:qpid-broker-core:10.1.1') {
@@ -1508,7 +1508,7 @@ project(':wres-tasker') {
         testImplementation group: 'com.google.jimfs', name: 'jimfs', version: '1.3.2'
 
         // To generate swagger's openapi.json at build time.
-        docGen 'io.swagger.core.v3:swagger-jaxrs2-jakarta:2.2.55'
+        docGen 'io.swagger.core.v3:swagger-jaxrs2-jakarta:2.2.56'
     }
 
     apply plugin: 'application'
@@ -1581,7 +1581,7 @@ project(':wres-tasker') {
 
 project(':wres-eventsbroker') {
     dependencies {
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         // Apache ActiveMQ Artemis server
         implementation('org.apache.activemq:artemis-server:2.57.0') {
@@ -1604,7 +1604,7 @@ project(':wres-eventsbroker') {
         }
 
         // Include later dependency version
-        runtimeOnly group: 'org.bouncycastle', name: 'bcprov-jdk18on', version: '1.86'
+        runtimeOnly group: 'org.bouncycastle', name: 'bcprov-jdk18on', version: '1.87'
 
         // AMQP 1.0 protocol support for the ActiveMQ Artemis server
         runtimeOnly('org.apache.activemq:artemis-amqp-protocol:2.57.0') {
@@ -1645,7 +1645,7 @@ project(':wres-eventsbroker') {
 project(':wres-events') {
     dependencies {
         api project(':wres-statistics')
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         // JCIP annotations
         api group: 'net.jcip', name: 'jcip-annotations', version: '1.0'
@@ -1663,7 +1663,7 @@ project(':wres-events') {
         runtimeOnly 'org.apache.qpid:qpid-jms-client:2.11.0'
 
         // For various utilities
-        implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.20.0'
+        implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.22.0'
 
         runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
             // Not used at runtime, bloat
@@ -1678,7 +1678,7 @@ project(':wres-events') {
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
         // Mocking help
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // To create an embedded broker for unit testing
         testImplementation project(':wres-eventsbroker')
@@ -1693,12 +1693,12 @@ project(':wres-events') {
 project(':wres-http') {
     dependencies {
         implementation project(':wres-system')
-        implementation 'org.slf4j:slf4j-api:2.0.19'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
         // Better-than-Java's HTTP client
         api 'com.squareup.okhttp3:okhttp:5.5.1'
 
-        implementation 'org.apache.commons:commons-lang3:3.20.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
 
         // Builders, getters etc.
         compileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.48'
@@ -1709,7 +1709,7 @@ project(':wres-http') {
         testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.3'
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-        testImplementation 'org.mockito:mockito-core:5.24.0'
+        testImplementation 'org.mockito:mockito-core:5.25.0'
 
         // For mocking web service interaction
         testImplementation('org.wiremock:wiremock:4.0.0-beta.39')
@@ -1930,15 +1930,15 @@ dependencies {
     implementation project(':wres-messages')
     implementation project(':wres-eventdetection')
 
-    implementation 'org.slf4j:slf4j-api:2.0.19'
+    implementation 'org.slf4j:slf4j-api:2.0.20'
 
     implementation 'com.google.protobuf:protobuf-java:3.25.9'
     implementation 'jakarta.inject:jakarta.inject-api:2.0.1'
     implementation 'javax.measure:unit-api:2.2'
-    implementation 'org.apache.commons:commons-lang3:3.20.0'
-    implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.15'
-    implementation 'org.eclipse.jetty:jetty-http:12.1.15'
-    implementation 'org.eclipse.jetty:jetty-util:12.1.15'
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
+    implementation 'org.eclipse.jetty:jetty-alpn-server:12.1.16'
+    implementation 'org.eclipse.jetty:jetty-http:12.1.16'
+    implementation 'org.eclipse.jetty:jetty-util:12.1.16'
     implementation project(':wres-statistics')
 
     implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
@@ -1947,7 +1947,7 @@ dependencies {
     implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
     //Jetty servlet stuff now tied to ee10, with the move to Jetty 12.
-    implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.15'
+    implementation 'org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.16'
 
     // Needed at compile-time to reference ServletContainer.class and
     // DefaultServlet.class
@@ -1955,10 +1955,10 @@ dependencies {
         exclude group: 'org.eclipse.jetty', module: 'jetty-http'
     }
     // Add later version excluded above
-    implementation 'org.eclipse.jetty:jetty-http:12.1.15'
+    implementation 'org.eclipse.jetty:jetty-http:12.1.16'
 
     // Jetty server
-    implementation 'org.eclipse.jetty:jetty-server:12.1.15'
+    implementation 'org.eclipse.jetty:jetty-server:12.1.16'
 
     implementation('com.github.ben-manes.caffeine:caffeine:3.3.1') {
         // Not used at runtime, bloat
@@ -1966,7 +1966,7 @@ dependencies {
     }
 
     // To persist job metadata while keeping it relatively fast
-    implementation 'org.redisson:redisson:4.7.0'
+    implementation 'org.redisson:redisson:4.8.0'
 
     // Aggressively remove vulnerable deps brought in by redisson above: jackson and netty
     implementation('com.fasterxml.jackson.core:jackson-databind') {
@@ -1999,10 +1999,10 @@ dependencies {
     runtimeOnly 'org.glassfish.jersey.inject:jersey-hk2:3.1.12'
 
     // Support HTTP/2
-    implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.15'
+    implementation 'org.eclipse.jetty.http2:jetty-http2-server:12.1.16'
 
     // Support ALPN
-    runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.15'
+    runtimeOnly 'org.eclipse.jetty:jetty-alpn-java-server:12.1.16'
 
     runtimeOnly('ch.qos.logback:logback-classic:1.6.8') {
         // Not used at runtime, bloat
@@ -2024,7 +2024,7 @@ dependencies {
     testCompileOnly 'junit:junit:4.13.2'
     testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:6.1.3'
 
-    testImplementation 'org.mockito:mockito-core:5.24.0'
+    testImplementation 'org.mockito:mockito-core:5.25.0'
 }
 
 test {
