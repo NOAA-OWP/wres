@@ -47,7 +47,7 @@ services:
       networks:
         wres_net:
     worker:
-        image: "${DOCKER_REGISTRY}/wres/wres-worker:20261127-0a7fae2fc"
+        image: "${DOCKER_REGISTRY}/wres/wres-worker:20261210-ee11c41de"
         init: true
         restart: always
         depends_on:
@@ -98,7 +98,7 @@ services:
          - 5673
         ports:
          - 15673:15673
-        image: "${DOCKER_REGISTRY}/wres/wres-eventsbroker:20260916-aa77a6f"
+        image: "${DOCKER_REGISTRY}/wres/wres-eventsbroker:20261210-b29cc23"
         init: true
         restart: always
         volumes:
@@ -126,7 +126,7 @@ services:
         depends_on:
             eventsbroker:
                 condition: service_started
-        image: "${DOCKER_REGISTRY}/wres/wres-graphics:20261125-fe9b14806"
+        image: "${DOCKER_REGISTRY}/wres/wres-graphics:20261208-abbd188ad"
         init: true
         restart: always
         volumes:
@@ -152,7 +152,7 @@ services:
         depends_on:
             eventsbroker:
                 condition: service_started
-        image: "${DOCKER_REGISTRY}/wres/wres-writing:20261125-fe9b14806"
+        image: "${DOCKER_REGISTRY}/wres/wres-writing:20261208-abbd188ad"
         init: true
         restart: always
         volumes:
